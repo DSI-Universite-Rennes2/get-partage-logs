@@ -98,7 +98,7 @@ cat <<EOF >> "$TMPDIR/lftp-script"
     #set xfer:log-file "/tmp/renater-partage-ng.log"
     open sftp://${LOGUSER}:FAKEPWD@${LOGHOST}:${LOGPORT:-10022} 
     # logs compressées
-    mirror $LFTP_OPTS --use-cache --continue --parallel=10 --no-empty-dirs --include=".*.gz" /logs/ ${DESTDIR_LOG_NG}/
+    mirror $LFTP_OPTS --use-cache --continue --parallel=10 --no-empty-dirs --include=".*.gz" --include detectiveioc /logs/ ${DESTDIR_LOG_NG}/
     # logs du jour
     lcd "${DESTDIR_LOG_NG}/${TODAY}"
     mget -c --parallel=10 /logs/${TODAY}/*.*
